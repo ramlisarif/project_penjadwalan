@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/event_model.dart';
+import '../models/guru_model.dart'; // Pastikan path model guru Anda sesuai
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
@@ -18,17 +19,30 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    return await openDatabase(
+      path,
+      version:
+          2, // Naikkan versi database jika sebelumnya sudah terlanjur terinstall di device
+      onCreate: _createDB,
+      onUpgrade: (db, oldVersion, newVersion) async {
+        // Handle upgrade jika tabel guru lama belum ada kolom password
+        if (oldVersion < 2) {
+          await db.execute('DROP TABLE IF EXISTS guru');
+          await _createDB(db, newVersion);
+        }
+      },
+    );
   }
 
   // Fungsi Pembuatan Tabel-Tabel
   Future _createDB(Database db, int version) async {
-    // 1. Tabel Guru
+    // 1. Tabel Guru (Ditambahkan kolom password untuk validasi login)
     await db.execute('''
       CREATE TABLE guru (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nip TEXT NOT NULL,
-        nama TEXT NOT NULL
+        nip TEXT NOT NULL UNIQUE,
+        nama TEXT NOT NULL,
+        password TEXT NOT NULL
       )
     ''');
 
@@ -68,8 +82,145 @@ class DatabaseHelper {
     await _insertInitialData(db);
   }
 
-  // Data Awal (Dummy Data Seed)
+  // Data Awal (Dummy Data Seed termasuk Data Guru & Event)
   Future<void> _insertInitialData(Database db) async {
+    // Data Guru (Berdasarkan daftar NIP dan nama yang Anda miliki)
+    List<Map<String, String>> daftarGuru = [
+      {
+        'nip': '211007',
+        'nama': 'DANDI KARIM',
+        'password': '211007',
+
+        ///199401112024
+        ///110007
+      },
+      {
+        'nip': '011002',
+        'nama': 'Darmin Umar',
+        'password': '011002',
+
+        ///198601132011
+        ///
+      },
+      {
+        'nip': '012018',
+        'nama': 'Fahria Kasim',
+        'password': '012018',
+
+        ///197809082008
+        ///
+      },
+      {
+        'nip': '212084',
+        'nama': 'Marlia Mahmud',
+        'password': '212084',
+        //198904102025
+      },
+      {
+        'nip': '212012',
+        'nama': 'MARYANI ALBUGIS',
+        'password': '212012',
+
+        ///198012182023
+        ///321012
+      },
+      {
+        'nip': '212008',
+        'nama': 'Nurdiana Mahmud, SH',
+        'password': '212008',
+
+        ///198205072024
+        ///
+      },
+      {
+        'nip': '022006',
+        'nama': 'Raisanti Baradi',
+        'password': '022006',
+
+        ///199207172019
+        ///
+      },
+      {
+        'nip': '212061',
+        'nama': 'SARINA ABUBAKAR',
+        'password': '212061',
+
+        ///199110242025
+      },
+      {
+        'nip': '212097',
+        'nama': 'ULIYANTI ROBO',
+        'password': '212097',
+
+        ///199305242025
+      },
+      {
+        'nip': '012022',
+        'nama': 'Yenny Masud',
+        'password': '012022',
+
+        ///197806092008
+        ///
+      },
+      {
+        'nip': '011007',
+        'nama': 'Abd. Rahim Rajak',
+        'password': '011007',
+
+        ///198306062010
+        ///
+      },
+      {
+        'nip': '212054',
+        'nama': 'HILDA RAJAK',
+        'password': '212054',
+
+        ///198603132025
+        ///
+      },
+      {
+        'nip': '012003', 'nama': 'Mimi Hadin', 'password': '012003',
+
+        ///198510082010
+      },
+      {
+        'nip': '022007',
+        'nama': 'Nurdalifah Daofa',
+        'password': '022007',
+
+        ///197202211998
+        ///802007
+      },
+      {
+        'nip': '211090',
+        'nama': 'Risal A. Kun',
+        'password': '211090',
+
+        ///199008072025
+        ///
+      },
+      {
+        'nip': '211005',
+        'nama': 'Subanji Haiyun',
+        'password': '211005',
+
+        ///197211062025
+        ///
+      },
+      {
+        'nip': '041013',
+        'nama': 'Tamrin K. Radjilun',
+        'password': '041013',
+
+        ///198007162006
+      },
+    ];
+
+    for (var guru in daftarGuru) {
+      await db.insert('guru', guru);
+    }
+
+    // Data Event Awal
     await db.insert('event', {
       'judul': 'Ujian Praktikum Jaringan',
       'deskripsi': 'Wajib membawa kabel UTP dan Tang Crimp masing-masing.',
@@ -83,6 +234,21 @@ class DatabaseHelper {
       'tanggal': '01 Agustus 2026',
       'lokasi': 'Lab Komputer 1',
     });
+  }
+
+  // ================= VALIDASI LOGIN GURU =================
+  Future<GuruModel?> loginGuru(String nip, String password) async {
+    final db = await instance.database;
+    final result = await db.query(
+      'guru',
+      where: 'nip = ? AND password = ?',
+      whereArgs: [nip, password],
+    );
+
+    if (result.isNotEmpty) {
+      return GuruModel.fromJson(result.first);
+    }
+    return null; // Login gagal
   }
 
   // ================= CRUD UNTUK EVENT =================

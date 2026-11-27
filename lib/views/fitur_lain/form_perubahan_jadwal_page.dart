@@ -14,14 +14,22 @@ class _FormPerubahanJadwalPageState extends State<FormPerubahanJadwalPage> {
   final TextEditingController _alasanController = TextEditingController();
 
   void _kirimKeWA(String pesan) async {
+    // ➔ TENTUKAN NOMOR TUJUAN DI SINI
+    // Format: Kode negara + nomor telepon (tanpa tanda '+', spasi, atau angka '0' di depan)
+    const String nomorTujuan =
+        "6285318405314"; // Ganti dengan nomor WhatsApp tujuan yang valid
+
     final encodedPesan = Uri.encodeComponent(pesan);
-    final url = Uri.parse("https://wa.me/?text=$encodedPesan");
+
+    // Menyisipkan nomor tujuan langsung ke link WhatsApp
+    final url = Uri.parse("https://wa.me/$nomorTujuan?text=$encodedPesan");
+
     if (await canLaunchUrl(url)) {
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal membuka WhatsApp')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Gagal membuka WhatsApp')));
     }
   }
 
@@ -35,8 +43,11 @@ class _FormPerubahanJadwalPageState extends State<FormPerubahanJadwalPage> {
     }
 
     if (_pilihanAksi == 'Mengubah') {
-      // 🟢 RUTE 1: MENGUBAH -> KETIK ALASAN -> BUKA WA
-      final pesanWA = "Halo Admin, saya ingin MENGUBAH JADWAL.\n\nAlasan: $alasan";
+      // 🟢 RUTE 1: MENGUBAH -> KETIK ALASAN -> BUKA WA KE NOMOR TUJUAN
+      final pesanWA =
+          " Halo Admin Nama : Dandi Karim "
+          "  Saya ingin mengubah jadwal "
+          ".\n\nAlasan: $alasan";
       _kirimKeWA(pesanWA);
     } else {
       // 🔵 RUTE 2: PENGGANTI -> KETIK ALASAN -> SELESAI
@@ -115,22 +126,22 @@ class _FormPerubahanJadwalPageState extends State<FormPerubahanJadwalPage> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Expanded(
-                  child: ChoiceChip(
-                    label: const Center(child: Text('Guru Pengganti')),
-                    selected: _pilihanAksi == 'Pengganti',
-                    selectedColor: const Color(0xFF1D4ED8),
-                    labelStyle: TextStyle(
-                      color: _pilihanAksi == 'Pengganti'
-                          ? Colors.white
-                          : Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    onSelected: (val) {
-                      setState(() => _pilihanAksi = 'Pengganti');
-                    },
-                  ),
-                ),
+                // Expanded(
+                //   child: ChoiceChip(
+                //     label: const Center(child: Text('Guru Pengganti')),
+                //     selected: _pilihanAksi == 'Pengganti',
+                //     selectedColor: const Color(0xFF1D4ED8),
+                //     labelStyle: TextStyle(
+                //       color: _pilihanAksi == 'Pengganti'
+                //           ? Colors.white
+                //           : Colors.black,
+                //       fontWeight: FontWeight.bold,
+                //     ),
+                //     onSelected: (val) {
+                //       setState(() => _pilihanAksi = 'Pengganti');
+                //     },
+                //   ),
+                // ),
               ],
             ),
             const SizedBox(height: 20),
