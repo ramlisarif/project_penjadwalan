@@ -98,7 +98,6 @@ class DatabaseHelper {
         'nip': '011002',
         'nama': 'Darmin Umar',
         'password': '011002',
-
         ///198601132011
         ///
       },
@@ -106,7 +105,6 @@ class DatabaseHelper {
         'nip': '012018',
         'nama': 'Fahria Kasim',
         'password': '012018',
-
         ///197809082008
         ///
       },
@@ -120,7 +118,6 @@ class DatabaseHelper {
         'nip': '212012',
         'nama': 'MARYANI ALBUGIS',
         'password': '212012',
-
         ///198012182023
         ///321012
       },
@@ -128,7 +125,6 @@ class DatabaseHelper {
         'nip': '212008',
         'nama': 'Nurdiana Mahmud, SH',
         'password': '212008',
-
         ///198205072024
         ///
       },
@@ -136,7 +132,6 @@ class DatabaseHelper {
         'nip': '022006',
         'nama': 'Raisanti Baradi',
         'password': '022006',
-
         ///199207172019
         ///
       },
@@ -144,21 +139,18 @@ class DatabaseHelper {
         'nip': '212061',
         'nama': 'SARINA ABUBAKAR',
         'password': '212061',
-
         ///199110242025
       },
       {
         'nip': '212097',
         'nama': 'ULIYANTI ROBO',
         'password': '212097',
-
         ///199305242025
       },
       {
         'nip': '012022',
         'nama': 'Yenny Masud',
         'password': '012022',
-
         ///197806092008
         ///
       },
@@ -166,7 +158,6 @@ class DatabaseHelper {
         'nip': '011007',
         'nama': 'Abd. Rahim Rajak',
         'password': '011007',
-
         ///198306062010
         ///
       },
@@ -174,20 +165,16 @@ class DatabaseHelper {
         'nip': '212054',
         'nama': 'HILDA RAJAK',
         'password': '212054',
-
         ///198603132025
         ///
       },
-      {
-        'nip': '012003', 'nama': 'Mimi Hadin', 'password': '012003',
-
-        ///198510082010
+      {'nip': '012003', 'nama': 'Mimi Hadin', 'password': '012003'
+      ///198510082010
       },
       {
         'nip': '022007',
         'nama': 'Nurdalifah Daofa',
         'password': '022007',
-
         ///197202211998
         ///802007
       },
@@ -195,7 +182,6 @@ class DatabaseHelper {
         'nip': '211090',
         'nama': 'Risal A. Kun',
         'password': '211090',
-
         ///199008072025
         ///
       },
@@ -203,16 +189,13 @@ class DatabaseHelper {
         'nip': '211005',
         'nama': 'Subanji Haiyun',
         'password': '211005',
-
-        ///197211062025
+        ///
         ///
       },
       {
-        'nip': '041013',
+        'nip': '198007162006041013',
         'nama': 'Tamrin K. Radjilun',
         'password': '041013',
-
-        ///198007162006
       },
     ];
 
